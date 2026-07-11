@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>South Spice Restaurant</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <h1>South Spice</h1>
+        <p>Authentic South Indian Breakfast</p>
+      </div>
+      <div class="header-actions">
+        <button id="toggle-admin" class="btn secondary">
+          Manage Menu (CRUD)
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- MENU SECTION -->
+      <section class="card" id="menu-section">
+        <h2>Menu</h2>
+        <p class="muted">
+          Tap any item to add it to your cart. Use the manage panel to
+          <strong>create, update, or delete</strong> menu items.
+        </p>
+
+        <div id="menu-grid" class="menu-grid">
+          <!-- Menu items rendered by JS -->
+        </div>
+      </section>
+
+      <!-- CART + BILLING SECTION -->
+      <section class="card" id="cart-section">
+        <h2>Your Order</h2>
+        <div id="cart-items" class="cart-items empty">
+          <p class="muted">No items yet. Start by clicking a dish from the menu.</p>
+        </div>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Total</span>
+            <span id="subtotal">₹0.00</span>
+          </div>
+        </div>
+        <div class="cart-actions">
+          <button id="clear-cart" class="btn ghost" disabled>
+            Clear Cart
+          </button>
+          <button id="print-bill" class="btn secondary" disabled>
+            Print Bill
+          </button>
+          <button id="pay-now" class="btn primary" disabled>
+            Pay Now (QR Code)
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ADMIN / CRUD PANEL -->
+    <section class="card admin-panel hidden" id="admin-panel">
+      <h2>Manage Menu (CRUD)</h2>
+      <p class="muted">
+        Create new dishes, update existing ones, or delete them. These changes
+        are stored only in your browser (no backend).
+      </p>
+
+      <form id="menu-form" class="menu-form">
+        <input type="hidden" id="item-id" />
+
+        <div class="form-row">
+          <label for="item-name">Name</label>
+          <input
+            type="text"
+            id="item-name"
+            placeholder="e.g. Masala Dosa"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="item-price">Price (₹)</label>
+          <input
+            type="number"
+            id="item-price"
+            min="1"
+            step="1"
+            placeholder="e.g. 60"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="item-image">Image URL</label>
+          <input
+            type="url"
+            id="item-image"
+            placeholder="Paste an image link, optional"
+          />
+          <small class="muted">
+            You can leave this blank to use a default image.
+          </small>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary" id="save-item">
+            Save Item
+          </button>
+          <button type="button" class="btn ghost" id="reset-form">
+            Clear Form
+          </button>
+        </div>
+      </form>
+
+      <h3>Current Menu Items</h3>
+      <div class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Price (₹)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body">
+            <!-- Filled by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAY MODAL -->
+    <div id="pay-modal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <button class="modal-close" id="close-modal">&times;</button>
+        <h2>Scan &amp; Pay</h2>
+        <p class="muted">
+          Show this QR code to your UPI / payment app. This is a demo, no real
+          payment is processed.
+        </p>
+
+        <div class="qr-container">
+          <img
+            id="qr-image"
+            alt="Payment QR code"
+            src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=South%20Spice%20Order"
+          />
+        </div>
+
+        <div class="modal-amount">
+          <span>Amount to Pay:</span>
+          <strong id="pay-amount">₹0.00</strong>
+        </div>
+
+        <button id="modal-done" class="btn primary-outline">
+          Done
+        </button>
+      </div>
+    </div>
+
+    <!-- MONTHLY SALES REPORT -->
+    <section class="card report-card" id="sales-report">
+      <h2>Monthly Sales Report</h2>
+      <p class="muted">
+        Shows a simple summary of all paid bills for the current month on this browser.
+      </p>
+      <div class="report-header">
+        <div>
+          <span class="muted">Month</span>
+          <div id="report-month" class="report-month-value">-</div>
+        </div>
+        <div>
+          <span class="muted">Total Orders</span>
+          <div id="report-orders" class="report-number">0</div>
+        </div>
+        <div>
+          <span class="muted">Total Revenue</span>
+          <div id="report-revenue" class="report-number">₹0.00</div>
+        </div>
+      </div>
+
+      <div class="report-table-wrapper">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Date &amp; Time</th>
+              <th>Items</th>
+              <th>Total (₹)</th>
+            </tr>
+          </thead>
+          <tbody id="report-body">
+            <!-- Filled via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© <span id="year"></span> South Spice Restaurant. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
